@@ -234,10 +234,14 @@ function showPixPayment(paymentData, userData = null) {
         return;
     }
     
-    // Extrai código PIX da resposta da Void Payments
+    // Extrai código PIX da resposta da AvenPay
     let pixCode = null;
-    if (paymentData.pix && paymentData.pix.code) {
-        pixCode = paymentData.pix.code;
+    let qrCodeData = null;
+    
+    // AvenPay retorna pixCode e qrCode diretamente no paymentData
+    if (paymentData.pixCode) {
+        pixCode = paymentData.pixCode;
+        qrCodeData = paymentData.qrCode || paymentData.pixCode;
     }
     
     console.log('Código PIX encontrado:', pixCode);
@@ -270,8 +274,8 @@ function showPixPayment(paymentData, userData = null) {
     
     // Data de expiração do QR Code
     let expiresAtFormatted = 'em breve';
-    if (paymentData.pix && paymentData.pix.expiresAt) {
-        const expiresDate = new Date(paymentData.pix.expiresAt);
+    if (paymentData.expiresAt) {
+        const expiresDate = new Date(paymentData.expiresAt);
         expiresAtFormatted = expiresDate.toLocaleString('pt-BR', { 
             dateStyle: 'short', 
             timeStyle: 'short' 
@@ -313,7 +317,7 @@ function showPixPayment(paymentData, userData = null) {
                     </div>
                 </div>
                 
-                ${paymentData.pix && paymentData.pix.expiresAt ? `
+                ${paymentData.expiresAt ? `
                 <div class="bg-orange-50 border-l-4 border-orange-400 p-3 mb-4">
                     <div class="flex items-start">
                         <i class="fas fa-clock text-orange-600 mt-0.5 mr-2"></i>
