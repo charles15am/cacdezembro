@@ -282,95 +282,120 @@ function showPixPayment(paymentData, userData = null) {
         });
     }
     
-    // HTML do PIX
+    // HTML do PIX - Layout padrão gov.br
     pixContainer.innerHTML = `
-        <div class="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
-            <div class="text-center mb-6">
-                <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-qrcode text-green-700 text-3xl"></i>
-                </div>
-                <h2 class="text-2xl font-bold text-green-800 mb-2">Pagamento via PIX</h2>
-                <p class="text-gray-600 text-lg font-semibold">${valorFormatado}</p>
-            </div>
-            
-            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-                <h3 class="text-red-700 font-bold mb-2">⚠️ Observações Importantes:</h3>
-                <div class="text-red-700 text-sm space-y-2">
-                    <p>Informamos que, caso o pagamento não seja realizado dentro do prazo estabelecido, o <strong>CPF do responsável (${userData.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')})</strong> será bloqueado no sistema CAC pelo período de <strong>18 (dezoito) meses</strong>.</p>
-                    <p>Além disso, o valor da taxa, acrescido de multas, será registrado no <strong>CPF</strong> junto aos órgãos de proteção ao crédito (<strong>SPC e SERASA</strong>), bem como inscrito em <strong>Dívida Ativa da União</strong>, nos termos da Lei nº 6.830/1980 (Lei de Execuções Fiscais).</p>
-                    <p class="text-xs mt-2 text-red-600">Emitido em ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</p>
-                </div>
-            </div>
-            
-            <div class="mb-6">
-                <div id="qrcode" class="flex justify-center mb-4 p-4 bg-gray-50 rounded"></div>
-                <p class="text-sm text-gray-600 text-center mb-4">Escaneie o QR Code com o app do seu banco</p>
-                
-                <!-- Aviso sobre o nome do recebedor -->
-                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 mb-4">
-                    <div class="flex items-start">
-                        <i class="fas fa-info-circle text-yellow-600 mt-0.5 mr-2"></i>
-                        <div class="text-sm">
-                            <p class="font-semibold text-yellow-800 mb-1">⚠️ Nome do Recebedor:</p>
-                            <p class="text-yellow-700">O PIX será processado em nome da empresa responsável pelo processamento de pagamentos do Exército Brasileiro.</p>
-                        </div>
+        <div class="bg-white border-2 border-green-700 rounded p-6 max-w-3xl mx-auto">
+            <!-- Header -->
+            <div class="border-b-2 border-gray-200 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-green-800 mb-1">Pagamento via PIX</h2>
+                        <p class="text-sm text-gray-600">Ministério da Defesa - Exército Brasileiro</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-green-800">${valorFormatado}</p>
+                        <p class="text-xs text-gray-500">Valor Total</p>
                     </div>
                 </div>
-                
-                ${paymentData.expiresAt ? `
-                <div class="bg-orange-50 border-l-4 border-orange-400 p-3 mb-4">
-                    <div class="flex items-start">
-                        <i class="fas fa-clock text-orange-600 mt-0.5 mr-2"></i>
-                        <div class="text-sm">
-                            <p class="font-semibold text-orange-800 mb-1">⏰ Validade do QR Code:</p>
-                            <p class="text-orange-700">Este código expira em: <strong>${expiresAtFormatted}</strong></p>
-                        </div>
-                    </div>
-                </div>
-                ` : ''}
             </div>
-            
+
+            <!-- QR Code Section -->
             <div class="mb-6">
-                <label class="block text-sm font-medium text-gray-700 mb-2">Ou copie o código PIX:</label>
+                <div class="bg-gray-50 rounded p-6 text-center">
+                    <div id="qrcode" class="inline-block mb-4 p-4 bg-white rounded shadow-sm"></div>
+                    <p class="text-sm font-medium text-gray-700 mb-1">Escaneie o QR Code com o app do seu banco</p>
+                    <p class="text-xs text-gray-500">Ou copie o código PIX abaixo</p>
+                </div>
+            </div>
+
+            <!-- Código PIX -->
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Código PIX Copia e Cola:</label>
                 <div class="flex gap-2">
                     <input 
                         type="text" 
                         id="pix-code" 
                         value="${pixCode}" 
                         readonly 
-                        class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm font-mono"
+                        class="flex-1 px-3 py-2 border-2 border-gray-300 rounded text-xs font-mono bg-gray-50 focus:outline-none focus:border-green-600"
                     >
                     <button 
                         onclick="copyPixCode()" 
-                        class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded font-semibold text-sm flex items-center gap-2"
+                        class="bg-green-700 hover:bg-green-800 text-white px-6 py-2 rounded font-semibold text-sm transition-colors"
                     >
-                        <i class="fas fa-copy"></i>
-                        Copiar
+                        <i class="fas fa-copy mr-2"></i>Copiar
                     </button>
                 </div>
-                <p id="copy-feedback" class="text-green-600 text-sm mt-2 hidden">✓ Código copiado!</p>
+                <p id="copy-feedback" class="text-green-600 text-sm mt-2 font-medium hidden">
+                    <i class="fas fa-check-circle mr-1"></i>Código copiado com sucesso!
+                </p>
             </div>
-            
-            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4">
+
+            <!-- Status de Pagamento -->
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mb-6">
                 <div class="flex items-start">
-                    <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
-                    <div class="text-sm text-blue-800">
-                        <p class="font-semibold mb-1">Aguardando pagamento...</p>
-                        <p class="mb-2">Após realizar o pagamento, aguarde alguns instantes. Você será notificado automaticamente.</p>
-                        <p class="text-xs">💡 Esta página será atualizada automaticamente quando o pagamento for confirmado.</p>
+                    <div class="flex-shrink-0">
+                        <div class="spinner-small mr-3"></div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-blue-900 mb-1">Aguardando confirmação do pagamento</p>
+                        <p class="text-xs text-blue-800">Esta página será atualizada automaticamente após a confirmação do pagamento pelo sistema bancário.</p>
                     </div>
                 </div>
             </div>
-            
-            <div class="text-center">
-                <div class="spinner mb-2" role="status"></div>
-                <p class="text-sm text-gray-500">Aguardando confirmação do pagamento...</p>
+
+            <!-- Avisos Importantes -->
+            <div class="space-y-4">
+                <!-- Aviso Nome Recebedor -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-yellow-600 text-lg mt-0.5 mr-3 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-sm font-semibold text-yellow-900 mb-1">Informação sobre o Recebedor</p>
+                            <p class="text-xs text-yellow-800">O pagamento será processado em nome da empresa credenciada responsável pelo processamento de pagamentos do Exército Brasileiro.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aviso Legal -->
+                <div class="bg-red-50 border-l-4 border-red-600 p-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-triangle text-red-600 text-lg mt-0.5 mr-3 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-sm font-semibold text-red-900 mb-2">Advertência Legal</p>
+                            <div class="text-xs text-red-800 space-y-2">
+                                <p>O não pagamento no prazo estabelecido acarretará:</p>
+                                <ul class="list-disc list-inside ml-2 space-y-1">
+                                    <li>Bloqueio do CPF <strong>${userData.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')}</strong> no sistema CAC por 18 meses</li>
+                                    <li>Registro nos órgãos de proteção ao crédito (SPC e SERASA)</li>
+                                    <li>Inscrição em Dívida Ativa da União (Lei nº 6.830/1980)</li>
+                                </ul>
+                                <p class="text-[10px] text-red-700 mt-2 italic">Emitido em ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="mt-4 text-center">
-                <p class="text-xs text-gray-500">ID da Transação: ${paymentData.transactionId}</p>
+
+            <!-- Footer Info -->
+            <div class="mt-6 pt-4 border-t-2 border-gray-200">
+                <div class="flex items-center justify-between text-xs text-gray-500">
+                    <p>ID da Transação: <span class="font-mono">${paymentData.transactionId}</span></p>
+                    <p><i class="fas fa-shield-alt mr-1"></i>Pagamento Seguro</p>
+                </div>
             </div>
         </div>
+
+        <style>
+            .spinner-small {
+                width: 20px;
+                height: 20px;
+                border: 3px solid #e2e8f0;
+                border-top: 3px solid #2563eb;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+        </style>
     `;
     
     // Gera QR Code
