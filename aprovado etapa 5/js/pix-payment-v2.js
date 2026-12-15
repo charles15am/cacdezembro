@@ -477,29 +477,119 @@ function onPaymentSuccess(paymentData) {
     console.log(`✅ Purchase confirmado - Transaction ID: ${transactionId}`);
     
     const pixContainer = document.getElementById('pix-container');
+    const pixLoading = document.getElementById('pix-loading');
+    
+    // Esconde loading
+    if (pixLoading) {
+        pixLoading.style.display = 'none';
+    }
+    
     if (pixContainer) {
         pixContainer.innerHTML = `
-            <div class="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto text-center">
-                <div class="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-check text-green-700 text-4xl"></i>
+            <div class="bg-white border-2 border-green-700 rounded p-8 max-w-3xl mx-auto">
+                <!-- Success Header -->
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-green-100 rounded-full mb-4">
+                        <i class="fas fa-check-circle text-green-700 text-5xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-green-800 mb-2">Pagamento Confirmado!</h2>
+                    <p class="text-sm text-gray-600">Ministério da Defesa - Exército Brasileiro</p>
                 </div>
-                <h2 class="text-2xl font-bold text-green-800 mb-4">Pagamento Confirmado!</h2>
-                <p class="text-gray-600 mb-6">
-                    Seu pagamento foi confirmado com sucesso. Seu Certificado de Registro CAC 
-                    será processado e enviado para o endereço cadastrado em até 30 dias.
-                </p>
-                <div class="bg-green-50 border border-green-200 rounded p-4 mb-6">
-                    <p class="text-sm text-green-800">
-                        <strong>ID da Transação:</strong><br>
-                        <span class="font-mono text-xs">${paymentData.transactionId}</span>
+
+                <!-- Divider -->
+                <div class="border-t-2 border-gray-200 my-6"></div>
+
+                <!-- Success Message -->
+                <div class="bg-green-50 border-l-4 border-green-600 p-6 mb-6">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-green-600 text-xl mt-1 mr-4 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-base text-green-900 font-semibold mb-3">
+                                Seu pagamento foi processado com sucesso!
+                            </p>
+                            <p class="text-sm text-green-800 mb-2">
+                                Seu <strong>Certificado de Registro CAC</strong> será processado e enviado para o endereço cadastrado.
+                            </p>
+                            <p class="text-sm text-green-800">
+                                <strong>Prazo de entrega:</strong> Até 30 dias úteis
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dados do Pagamento -->
+                <div class="bg-gray-50 rounded p-6 mb-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-receipt text-green-700 mr-2"></i>
+                        Comprovante de Pagamento
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-gray-600">Beneficiário:</span>
+                            <span class="font-semibold text-gray-800">${userData.nome}</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-gray-600">CPF:</span>
+                            <span class="font-mono text-gray-800">${userData.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')}</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-gray-600">Valor Pago:</span>
+                            <span class="font-bold text-green-700">R$ 67,40</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-gray-600">Forma de Pagamento:</span>
+                            <span class="text-gray-800">PIX</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+                            <span class="text-gray-600">Data e Hora:</span>
+                            <span class="text-gray-800">${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                        </div>
+                        <div class="flex justify-between items-start pt-2">
+                            <span class="text-gray-600">ID da Transação:</span>
+                            <span class="font-mono text-xs text-gray-800 text-right break-all max-w-xs">${transactionId}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Próximos Passos -->
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-5 mb-6">
+                    <h3 class="text-base font-bold text-blue-900 mb-3 flex items-center">
+                        <i class="fas fa-clipboard-list text-blue-600 mr-2"></i>
+                        Próximos Passos
+                    </h3>
+                    <ol class="list-decimal list-inside text-sm text-blue-800 space-y-2 ml-2">
+                        <li>Aguarde o processamento do seu certificado (até 30 dias úteis)</li>
+                        <li>Você receberá um e-mail de confirmação em breve</li>
+                        <li>O certificado será enviado para o endereço cadastrado via Correios</li>
+                        <li>Guarde este comprovante para consultas futuras</li>
+                    </ol>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
+                    <button 
+                        onclick="window.print()" 
+                        class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded font-semibold text-sm transition-colors flex items-center justify-center"
+                    >
+                        <i class="fas fa-print mr-2"></i>
+                        Imprimir Comprovante
+                    </button>
+                    <button 
+                        onclick="window.location.href='/'" 
+                        class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded font-semibold text-sm transition-colors flex items-center justify-center"
+                    >
+                        <i class="fas fa-home mr-2"></i>
+                        Voltar ao Início
+                    </button>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-8 pt-6 border-t-2 border-gray-200 text-center">
+                    <p class="text-xs text-gray-500">
+                        <i class="fas fa-shield-alt mr-1"></i>
+                        Documento gerado automaticamente pelo sistema do Exército Brasileiro
                     </p>
                 </div>
-                <button 
-                    onclick="window.location.reload()" 
-                    class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded font-semibold"
-                >
-                    Concluir
-                </button>
             </div>
         `;
     }
