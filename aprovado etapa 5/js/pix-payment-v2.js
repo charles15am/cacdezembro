@@ -302,7 +302,7 @@ function showPixPayment(paymentData, userData = null) {
             <!-- QR Code Section -->
             <div class="mb-6">
                 <div class="bg-gray-50 rounded p-6 text-center">
-                    <div id="qrcode" class="inline-block mb-4 p-4 bg-white rounded shadow-sm"></div>
+                    <div id="qrcode" class="flex justify-center items-center mb-4"></div>
                     <p class="text-sm font-medium text-gray-700 mb-1">Escaneie o QR Code com o app do seu banco</p>
                     <p class="text-xs text-gray-500">Ou copie o código PIX abaixo</p>
                 </div>
@@ -394,6 +394,16 @@ function showPixPayment(paymentData, userData = null) {
                 border-top: 3px solid #2563eb;
                 border-radius: 50%;
                 animation: spin 1s linear infinite;
+            }
+            
+            #qrcode img,
+            #qrcode canvas {
+                margin: 0 auto;
+                display: block;
+                padding: 16px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
             }
         </style>
     `;
