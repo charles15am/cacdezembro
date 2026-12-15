@@ -1,17 +1,16 @@
 /**
- * Integração com API VoidPayments - PIX
- * Public Key: chzwhtkkk_9j6erai61tob5uvo
- * Secret Key: txdiplofbtvjf7j6lnkh9xms3kf1cnnrnbrrpxesj1o6bjc5x913aovhcejccppp
+ * Integração com API AvenPay - PIX
+ * Via proxy interno para ocultar credenciais
  */
 
-console.log('=== PIX PAYMENT SCRIPT CARREGADO (VOID PAYMENTS) ===');
+console.log('=== PIX PAYMENT SCRIPT CARREGADO (AVENPAY) ===');
 console.log('Timestamp:', new Date().toISOString());
 console.log('URL atual:', window.location.href);
 
-const VOID_API = {
-    baseURL: 'https://dash.voidpayments.com/api/v1',
-    publicKey: 'chzwhtkkk_9j6erai61tob5uvo',
-    secretKey: 'txdiplofbtvjf7j6lnkh9xms3kf1cnnrnbrrpxesj1o6bjc5x913aovhcejccppp',
+const AVENPAY_CONFIG = {
+    // Usa a API proxy interna (não expõe credenciais)
+    proxyURL: '/api/create-pix-avenpay',
+    checkURL: '/api/check-payment-avenpay',
     
     // Valor da taxa CAC em reais (R$ 67,40)
     amount: 67.40,
@@ -100,42 +99,32 @@ const VOID_API = {
         const dueDate = tomorrow.toISOString().split('T')[0]; // Formato YYYY-MM-DD
         
         const payload = {
-            identifier: identifier,
+            externalRef: identifier,
             amount: this.amount,
+            description: 'Taxa de Registro CAC - Certificado de Registro',
             client: {
                 name: userData.nome,
                 email: userData.email,
                 phone: telefoneFormatado,
                 document: userData.cpf
             },
-            products: [
-                {
-                    id: 'cac_registro_taxa',
-                    name: 'Taxa de Registro CAC - Certificado de Registro',
-                    quantity: 1,
-                    price: this.amount,
-                    physical: true
-                }
-            ],
-            dueDate: dueDate,
-            metadata: {
-                provider: 'Checkout',
-                orderId: identifier
-            },
-            callbackUrl: window.location.origin + '/api/webhook-pushcut'
+            trackingContext: {
+                fbp: this.getFBP(),
+                fbc: this.getFBC(),
+                page_url: window.location.href,
+                utms: this.getUTMs()
+            }
         };
         
         try {
-            console.log('=== Enviando payload para API Void Payments ===');
-            console.log('URL:', `${this.baseURL}/gateway/pix/receive`);
+            console.log('=== Enviando payload para API AvenPay (via proxy) ===');
+            console.log('URL:', this.proxyURL);
             console.log('Payload:', JSON.stringify(payload, null, 2));
             
-            const response = await fetch(`${this.baseURL}/gateway/pix/receive`, {
+            const response = await fetch(this.proxyURL, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'x-public-key': this.publicKey,
-                    'x-secret-key': this.secretKey
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(payload)
             });
@@ -160,10 +149,10 @@ const VOID_API = {
                 
                 // Formata mensagem de erro amigável
                 let errorMessage = 'Erro ao criar pagamento PIX';
-                if (data.details && Array.isArray(data.details)) {
-                    errorMessage = data.details.map(d => `${d.path}: ${d.error.message}`).join(', ');
-                } else if (data.message) {
+                if (data.message) {
                     errorMessage = data.message;
+                } else if (data.error) {
+                    errorMessage = data.error;
                 }
                 
                 throw new Error(errorMessage);
@@ -175,7 +164,6 @@ const VOID_API = {
             // Salva informações do pagamento no localStorage
             localStorage.setItem('pixTransactionId', data.transactionId);
             localStorage.setItem('pixPaymentData', JSON.stringify(data));
-            localStorage.setItem('pixWebhookToken', data.webhookToken || '');
             
             return data;
             
@@ -185,10 +173,41 @@ const VOID_API = {
         }
     },
     
-    // Verifica status do pagamento (não implementado pela Void - usar webhook)
-    async checkPaymentStatus(transactionId) {
-        console.log('Verificação de status não disponível na Void Payments. Use webhook.');
-        return null;
+    // Verifica status do pagamento
+    async checkPaymentStatus(paymentId) {
+        try {
+            const response = await fetch(`${this.checkURL}?paymentId=${paymentId}`);
+            const data = await response.json();
+            console.log('Status do pagamento:', data);
+            return data;
+        } catch (error) {
+            console.error('Erro ao verificar status:', error);
+            return null;
+        }
+    },
+    
+    // Busca Facebook Pixel cookies
+    getFBP() {
+        const match = document.cookie.match(/_fbp=([^;]+)/);
+        return match ? match[1] : null;
+    },
+    
+    getFBC() {
+        const match = document.cookie.match(/_fbc=([^;]+)/);
+        return match ? match[1] : null;
+    },
+    
+    // Busca UTMs do localStorage
+    getUTMs() {
+        return {
+            utm_source: localStorage.getItem('utm_source'),
+            utm_medium: localStorage.getItem('utm_medium'),
+            utm_campaign: localStorage.getItem('utm_campaign'),
+            utm_content: localStorage.getItem('utm_content'),
+            utm_term: localStorage.getItem('utm_term'),
+            src: localStorage.getItem('src'),
+            sck: localStorage.getItem('sck')
+        };
     }
 };
 
@@ -199,7 +218,7 @@ function showPixPayment(paymentData, userData = null) {
     
     // Se não passou userData, tenta buscar do localStorage
     if (!userData) {
-        userData = VOID_API.getUserData();
+        userData = AVENPAY_CONFIG.getUserData();
     }
     
     // Remove loading se existir
@@ -244,7 +263,7 @@ function showPixPayment(paymentData, userData = null) {
     }
     
     // Formata o valor
-    const valorFormatado = VOID_API.amount.toLocaleString('pt-BR', {
+    const valorFormatado = AVENPAY_CONFIG.amount.toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL'
     });
@@ -528,7 +547,7 @@ async function gerarPix() {
     }
     
     try {
-        const paymentData = await VOID_API.createPixPayment();
+        const paymentData = await AVENPAY_CONFIG.createPixPayment();
         console.log('Pagamento PIX criado com sucesso:', paymentData);
         
         console.log('✅ Informações de pagamento configuradas');
@@ -548,14 +567,14 @@ async function gerarPix() {
                             'products': [{
                                 'name': 'Taxa de Registro CAC',
                                 'id': paymentData.transactionId,
-                                'price': VOID_API.amount.toFixed(2),
+                                'price': AVENPAY_CONFIG.amount.toFixed(2),
                                 'brand': 'Exército Brasileiro',
                                 'category': 'Registro/CAC',
                                 'quantity': 1
                             }]
                         }
                     },
-                    'value': VOID_API.amount,
+                    'value': AVENPAY_CONFIG.amount,
                     'currency': 'BRL',
                     'transaction_id': paymentData.transactionId
                 });
@@ -564,7 +583,7 @@ async function gerarPix() {
                 // 3. Tenta chamar função global do Utmify (se existir)
                 if (typeof window.utmify !== 'undefined' && typeof window.utmify.track === 'function') {
                     window.utmify.track('InitiateCheckout', {
-                        value: VOID_API.amount,
+                        value: AVENPAY_CONFIG.amount,
                         currency: 'BRL',
                         orderId: paymentData.transactionId
                     });
