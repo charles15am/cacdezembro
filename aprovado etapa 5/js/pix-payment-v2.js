@@ -433,7 +433,7 @@ function startLocalStorageCheck() {
 // Callback de sucesso
 function onPaymentSuccess(paymentData) {
     const transactionId = paymentData.transactionId || `cac_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    const userData = VOID_API.getUserData();
+    const userData = AVENPAY_CONFIG.getUserData();
     
     console.log(`✅ Purchase confirmado - Transaction ID: ${transactionId}`);
     
@@ -492,6 +492,8 @@ function onPaymentError(message) {
 }
 
 // Inicialização ao carregar a página
+// DESABILITADO: init-pix.js controla quando chamar gerarPix()
+/*
 document.addEventListener('DOMContentLoaded', function() {
     console.log('=== PIX: DOMContentLoaded disparado ===');
     console.log('Iniciando verificação e geração automática de PIX...');
@@ -522,6 +524,7 @@ document.addEventListener('DOMContentLoaded', function() {
         gerarPix();
     }
 });
+*/
 
 // Função de teste para simular pagamento aprovado
 function testarPagamentoAprovado() {
@@ -600,7 +603,7 @@ async function gerarPix() {
         }, 2000);
         
         // Busca userData para passar para a tela
-        const userData = VOID_API.getUserData();
+        const userData = AVENPAY_CONFIG.getUserData();
         showPixPayment(paymentData, userData);
     } catch (error) {
         console.error('Erro ao gerar PIX:', error);
