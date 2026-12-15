@@ -41,10 +41,10 @@ window.gerarQrCodeOnLoad = function() {
     
     console.log(`[${timestamp}] aguardando pix-payment.js carregar...`);
     
-    // Aguarda o pix-payment.js carregar e então chama gerarPix
+    // Aguarda o pix-payment-v2.js carregar e então chama gerarPix
     var checkInterval = setInterval(function() {
-        if (typeof VOID_API !== 'undefined' && typeof gerarPix === 'function') {
-            console.log('VOID_API e gerarPix disponíveis');
+        if (typeof AVENPAY_CONFIG !== 'undefined' && typeof gerarPix === 'function') {
+            console.log('AVENPAY_CONFIG e gerarPix disponíveis');
             clearInterval(checkInterval);
             
             // Verifica se já existe um pagamento pendente
@@ -82,8 +82,8 @@ window.gerarQrCodeOnLoad = function() {
     // Timeout de segurança (10 segundos)
     setTimeout(function() {
         clearInterval(checkInterval);
-        if (typeof VOID_API === 'undefined') {
-            console.error('TIMEOUT: pix-payment.js não carregou em 10 segundos');
+        if (typeof AVENPAY_CONFIG === 'undefined') {
+            console.error('TIMEOUT: pix-payment-v2.js não carregou em 10 segundos');
             alert('Erro ao carregar sistema de pagamento. Por favor, recarregue a página.');
         }
     }, 10000);
