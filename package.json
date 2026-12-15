@@ -1,0 +1,13 @@
+{
+  "name": "cac-void",
+  "version": "1.0.0",
+  "description": "Sistema de Registro CAC com pagamento via PIX (Void Payments)",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.x"
+  }
+}

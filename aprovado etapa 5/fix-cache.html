@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Atualizando...</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        h1 {
+            margin: 0 0 10px 0;
+        }
+        p {
+            margin: 0;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h1>Limpando cache...</h1>
+        <p>Aguarde, você será redirecionado em 3 segundos</p>
+    </div>
+    
+    <script>
+        // Limpa todo o localStorage relacionado ao PIX
+        console.log('Limpando cache do PIX...');
+        localStorage.removeItem('pixPaymentData');
+        localStorage.removeItem('pixPaymentStatus');
+        localStorage.removeItem('pixTransactionId');
+        localStorage.removeItem('pixWebhookToken');
+        localStorage.removeItem('pixPaymentId'); // Antigo da AvenPay
+        localStorage.removeItem('pixPaymentConfirmedAt');
+        
+        // Força reload sem cache
+        setTimeout(() => {
+            window.location.href = 'index.html?v=' + Date.now();
+        }, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+========================================
+CORREÇÃO DO HTML - ETAPA 5
+========================================
+
+PROBLEMA:
+O HTML tem uma função gerarPix() inline que conflita com a do pix-payment.js
+
+SOLUÇÃO:
+Remover o <body onload="gerarQrCodeOnLoad()"> e a função gerarPix() inline
+
+========================================
+LOCALIZAR E REMOVER ESTAS LINHAS:
+========================================
+
+1. Na tag <body>, REMOVER o onload:
+   
+   ANTES:
+   <body onload="gerarQrCodeOnLoad()" class="" id="bodytop1" style="">
+   
+   DEPOIS:
+   <body class="" id="bodytop1" style="">
+
+2. REMOVER ou COMENTAR o script inline que define gerarPix():
+
+   Procure por este bloco (aproximadamente nas linhas finais):
+   
+   <script>
+       // Função para gerar o PIX
+       async function gerarPix() {
+           const pixLoading = document.getElementById('pix-loading');
+           const pixContainer = document.getElementById('pix-container');
+           ...
+       }
+   </script>
+   
+   E COMENTE ou REMOVA todo esse bloco.
+
+3. ADICIONAR antes da tag </head>:
+
+   <script src="js/init-pix.js"></script>
+
+========================================
+RESUMO DAS MUDANÇAS:
+========================================
+
+1. ❌ Remover: onload="gerarQrCodeOnLoad()" da tag <body>
+2. ❌ Remover: função gerarPix() inline (dentro do HTML)
+3. ✅ Adicionar: <script src="js/init-pix.js"></script> no <head>
+4. ✅ Manter: <script src="js/pix-payment.js"></script> (já existe)
+
+========================================
+VERIFICAÇÃO:
+========================================
+
+Depois das mudanças, o console deve mostrar:
+
+1. === INIT PIX CARREGADO ===
+2. === PIX PAYMENT SCRIPT CARREGADO (VOID PAYMENTS) ===
+3. === PIX: DOMContentLoaded disparado ===
+4. === Iniciando geração de PIX ===
+5. Payload e resposta da API
+
+========================================
