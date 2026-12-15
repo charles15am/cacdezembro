@@ -63,8 +63,8 @@ export default async function handler(req, res) {
         metadata: {
             provider: 'cac-registro',
             orderId: req.body.externalRef || req.body.identifier || `cac_${Date.now()}`,
-            sellerTaxId: '',
-            sellerEmail: '',
+            sellerTaxId: '00000000000000',
+            sellerEmail: 'contato@registrocac.com.br',
             checkoutUrl: null,
             returnUrl: null,
             shopUrl: null,
