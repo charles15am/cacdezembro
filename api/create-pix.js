@@ -111,7 +111,7 @@ export default async function handler(req, res) {
                 order_id: orderId,
                 payment_status: 'waiting_payment',
                 payment_method: 'pix',
-                amount: voidPayload.amount || 56.30,
+                amount: voidPayload.amount || 67.40,
                 customer: {
                     name: clientInfo.name,
                     email: clientInfo.email,
@@ -143,7 +143,7 @@ export default async function handler(req, res) {
                     country: 'br'
                 },
                 custom_data: {
-                    value: voidPayload.amount || 56.30,
+                    value: voidPayload.amount || 67.40,
                     currency: 'BRL',
                     content_name: 'Taxa de Registro CAC',
                     content_ids: ['cac_registro_taxa']

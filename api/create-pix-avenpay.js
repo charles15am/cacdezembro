@@ -34,7 +34,7 @@ export default async function handler(req, res) {
     // Extrai contexto de tracking do cliente
     const trackingContext = req.body.trackingContext || {};
     const clientInfo = req.body.client || req.body.payer || {};
-    const amount = req.body.amount || 56.30;
+    const amount = req.body.amount || 67.40;
     
     // Converte para centavos (AvenPay usa centavos)
     const amountInCents = Math.round(amount * 100);

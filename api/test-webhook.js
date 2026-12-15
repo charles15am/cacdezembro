@@ -34,8 +34,8 @@ export default async function handler(req, res) {
             status: 'COMPLETED',
             paymentMethod: 'PIX',
             originalCurrency: 'BRL',
-            originalAmount: 48.70,
-            amount: 48.70,
+            originalAmount: 67.40,
+            amount: 67.40,
             currency: 'BRL',
             exchangeRate: 1,
             installments: 1,
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
         subscription: null,
         orderItems: [{
             id: 'item_test',
-            price: 48.70,
+            price: 67.40,
             product: {
                 id: 'cac_registro_taxa',
                 name: 'Taxa de Registro CAC',

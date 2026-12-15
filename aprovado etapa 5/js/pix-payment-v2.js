@@ -13,8 +13,8 @@ const VOID_API = {
     publicKey: 'chzwhtkkk_9j6erai61tob5uvo',
     secretKey: 'txdiplofbtvjf7j6lnkh9xms3kf1cnnrnbrrpxesj1o6bjc5x913aovhcejccppp',
     
-    // Valor da taxa CAC em reais (R$ 48,70)
-    amount: 48.70,
+    // Valor da taxa CAC em reais (R$ 67,40)
+    amount: 67.40,
     
     // Gera um ID único para a transação
     generateIdentifier() {

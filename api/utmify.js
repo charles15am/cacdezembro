@@ -25,7 +25,7 @@ export async function sendUtmifyOrder(orderData) {
         status,
         payment_method = 'pix',
         paymentMethod,
-        amount = 56.30,
+        amount = 67.40,
         customer = {},
         utms = {},
         trackingParameters = {},
@@ -37,7 +37,7 @@ export async function sendUtmifyOrder(orderData) {
     const finalOrderId = (orderId || order_id || `cac_${Date.now()}`).toString();
     const finalStatus = status || payment_status;
     const finalPaymentMethod = paymentMethod || payment_method || 'pix';
-    const priceInCents = Math.round((parseFloat(amount) || 56.30) * 100);
+    const priceInCents = Math.round((parseFloat(amount) || 67.40) * 100);
 
     const mergedUtms = { ...utms, ...trackingParameters };
 
