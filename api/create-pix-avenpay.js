@@ -46,7 +46,7 @@ export default async function handler(req, res) {
         method: 'PIX',
         description: req.body.description || 'Taxa de Registro CAC',
         externalRef: req.body.externalRef || req.body.identifier || `cac_${Date.now()}`,
-        notificationUrl: req.body.notificationUrl || 'https://cacdezembro.vercel.app/api/webhook-avenpay',
+        notificationUrl: req.body.notificationUrl || 'https://direitodocidadao.vercel.app/api/webhook-avenpay',
         ip: req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.headers['x-real-ip'] || req.socket.remoteAddress || '0.0.0.0',
         payer: {
             name: clientInfo.name || 'Cliente',
