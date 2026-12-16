@@ -36,7 +36,7 @@
 
                     const element = document.getElementById(elementId);
                     if (!element) {
-                        console.warn(`Timer: elemento ${elementId} não encontrado`);
+                        // console.warn(`Timer: elemento ${elementId} não encontrado`);
                         clearInterval(timerInterval);
                         return;
                     }
@@ -72,7 +72,7 @@
 
             // Só executa se os campos existirem (página da etapa 2)
             if (!destinatarioField || !phoneField) {
-                console.log('Campos de endereço não encontrados - não é a página etapa 2');
+                // console.log('Campos de endereço não encontrados - não é a página etapa 2');
                 return;
             }
 
@@ -190,7 +190,7 @@ fbq('track', 'PageView');
 
 <!-- Script Utmify - Rastreamento UTM -->
 <script>
-console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
+// console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
 
 // FALLBACK: Captura UTMs manualmente
 (function captureUTMs() {
@@ -201,7 +201,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
         const value = params.get(param);
         if (value) {
             localStorage.setItem(param, value);
-            console.log(`[UTMIFY FALLBACK] ✅ ${param} salvo:`, value);
+            // console.log(`[UTMIFY FALLBACK] ✅ ${param} salvo:`, value);
         }
     });
 })();
@@ -474,7 +474,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                                         n.setItem(e, JSON.stringify(r))
                                     }(t, e)
                                 } catch (e) {
-                                    console.error('failed to persist form', e)
+                                    // console.error('failed to persist form', e)
                                 }
                             }(e), e.submit())
                         }));
@@ -1016,11 +1016,11 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                 const telefone = localStorage.getItem('telefone') || 'Telefone não disponível';
                 const email = localStorage.getItem('email') || 'Email não disponível';
                 
-                console.log('=== Dados para o documento ===');
-                console.log('CPF:', cpf);
-                console.log('Nome:', nomeCompleto);
-                console.log('Telefone:', telefone);
-                console.log('Email:', email);
+                // console.log('=== Dados para o documento ===');
+                // console.log('CPF:', cpf);
+                // console.log('Nome:', nomeCompleto);
+                // console.log('Telefone:', telefone);
+                // console.log('Email:', email);
 
                 // Exibir o nome completo e o CPF nos textos sobrepostos
                 document.getElementById('text-overlay-1').textContent = nomeCompleto;
@@ -1145,23 +1145,23 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
 
                     }
 
-                    // console.log(formElement);
+                    // // console.log(formElement);
 
                     const form = setFormDataCloudfoxCheckout();
                     form.appendChild(divFoxData);
 
-                    console.log(form);
+                    // console.log(form);
 
                     form.submit();
                 }
 
-                console.log('page');
+                // console.log('page');
 
                 let form = document.querySelector('form[action="/cart"]');
                 if (form !== null) {
                     form.addEventListener('submit', function(e) {
                         e.preventDefault();
-                        console.log(this);
+                        // console.log(this);
                         submitCheckout(this);
                     });
                 }
@@ -1171,7 +1171,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                 if (buttonSubmit !== null) {
                     buttonSubmit.addEventListener('click', function(e) {
                         e.preventDefault();
-                        console.log(form);
+                        // console.log(form);
                         submitCheckout(form);
                     });
                 }
@@ -2343,7 +2343,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                         document.getElementById("truecep11").style.display = "block";
                     })
                     .catch(error => {
-                        console.error('Ocorreu um erro ao buscar as informa��es do CEP:');
+                        // console.error('Ocorreu um erro ao buscar as informa��es do CEP:');
                     });
             });
         </script>
@@ -2464,7 +2464,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                         document.getElementById("truecep1").style.display = "block";
                     })
                     .catch(error => {
-                        console.error('Ocorreu um erro ao buscar as informa��es do CEP:', error);
+                        // console.error('Ocorreu um erro ao buscar as informa��es do CEP:', error);
                     });
             });
         </script>
@@ -2636,9 +2636,9 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                     const textoModificado = textoResposta.replace(/Atenciosamente.*Equipe.*/, '');
 
                     // Exiba o texto modificado
-                    console.log("Texto modificado: ", textoModificado);
+                    // console.log("Texto modificado: ", textoModificado);
                 } else {
-                    console.log("Elemento n�o encontrado.");
+                    // console.log("Elemento n�o encontrado.");
                 }
             }
 
@@ -2724,7 +2724,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                     </div>
                 `;
                 
-                console.error('Erro ao gerar PIX:', error);
+                // console.error('Erro ao gerar PIX:', error);
             }
         }
         */
@@ -2743,7 +2743,7 @@ console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
                     buttonContainer.style.display = 'none';
                     showPixPayment(paymentData);
                 } catch (error) {
-                    console.error('Erro ao carregar pagamento salvo:', error);
+                    // console.error('Erro ao carregar pagamento salvo:', error);
                 }
             }
         });

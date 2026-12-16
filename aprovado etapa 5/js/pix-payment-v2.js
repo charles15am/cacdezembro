@@ -3,9 +3,9 @@
  * Via proxy interno para ocultar credenciais
  */
 
-console.log('=== PIX PAYMENT SCRIPT CARREGADO (AVENPAY) ===');
-console.log('Timestamp:', new Date().toISOString());
-console.log('URL atual:', window.location.href);
+// console.log('=== PIX PAYMENT SCRIPT CARREGADO (AVENPAY) ===');
+// console.log('Timestamp:', new Date().toISOString());
+// console.log('URL atual:', window.location.href);
 
 const AVENPAY_CONFIG = {
     // Usa a API proxy interna (não expõe credenciais)
@@ -31,11 +31,11 @@ const AVENPAY_CONFIG = {
             const telefone = localStorage.getItem('telefone') || '11999999999';
             const email = localStorage.getItem('email') || 'teste@cac.com.br';
             
-            console.log('=== Dados do localStorage ===');
-            console.log('CPF:', cpf);
-            console.log('Nome:', nomeCompleto);
-            console.log('Telefone:', telefone);
-            console.log('Email:', email);
+            // console.log('=== Dados do localStorage ===');
+            // console.log('CPF:', cpf);
+            // console.log('Nome:', nomeCompleto);
+            // console.log('Telefone:', telefone);
+            // console.log('Email:', email);
             
             // Busca endereço da etapa 2
             const cep = localStorage.getItem('cep') || '01310100';
@@ -62,7 +62,7 @@ const AVENPAY_CONFIG = {
                 }
             };
         } catch (error) {
-            console.error('Erro ao buscar dados do usuário:', error);
+            // console.error('Erro ao buscar dados do usuário:', error);
             // Retorna dados padrão em caso de erro
             return {
                 cpf: '12345678900',
@@ -86,7 +86,7 @@ const AVENPAY_CONFIG = {
     async createPixPayment() {
         const userData = this.getUserData();
         
-        console.log('Dados do usuário para pagamento:', userData);
+        // console.log('Dados do usuário para pagamento:', userData);
         
         const identifier = this.generateIdentifier();
         
@@ -117,9 +117,9 @@ const AVENPAY_CONFIG = {
         };
         
         try {
-            console.log('=== Enviando payload para API AvenPay (via proxy) ===');
-            console.log('URL:', this.proxyURL);
-            console.log('Payload:', JSON.stringify(payload, null, 2));
+            // console.log('=== Enviando payload para API AvenPay (via proxy) ===');
+            // console.log('URL:', this.proxyURL);
+            // console.log('Payload:', JSON.stringify(payload, null, 2));
             
             const response = await fetch(this.proxyURL, {
                 method: 'POST',
@@ -129,12 +129,12 @@ const AVENPAY_CONFIG = {
                 body: JSON.stringify(payload)
             });
             
-            console.log('=== Resposta da API ===');
-            console.log('Status:', response.status);
-            console.log('Status Text:', response.statusText);
+            // console.log('=== Resposta da API ===');
+            // console.log('Status:', response.status);
+            // console.log('Status Text:', response.statusText);
             
             const responseText = await response.text();
-            console.log('Response Body (raw):', responseText);
+            // console.log('Response Body (raw):', responseText);
             
             let data;
             try {
@@ -144,8 +144,8 @@ const AVENPAY_CONFIG = {
             }
             
             if (!response.ok) {
-                console.error('=== Erro da API ===');
-                console.error('Error Data:', data);
+                // console.error('=== Erro da API ===');
+                // console.error('Error Data:', data);
                 
                 // Formata mensagem de erro amigável
                 let errorMessage = 'Erro ao criar pagamento PIX';
@@ -158,8 +158,8 @@ const AVENPAY_CONFIG = {
                 throw new Error(errorMessage);
             }
             
-            console.log('=== Pagamento criado com sucesso ===');
-            console.log('Payment Data:', data);
+            // console.log('=== Pagamento criado com sucesso ===');
+            // console.log('Payment Data:', data);
             
             // Salva informações do pagamento no localStorage
             localStorage.setItem('pixTransactionId', data.transactionId);
@@ -168,7 +168,7 @@ const AVENPAY_CONFIG = {
             return data;
             
         } catch (error) {
-            console.error('Erro na API:', error);
+            // console.error('Erro na API:', error);
             throw error;
         }
     },
@@ -178,10 +178,10 @@ const AVENPAY_CONFIG = {
         try {
             const response = await fetch(`${this.checkURL}?paymentId=${paymentId}`);
             const data = await response.json();
-            console.log('Status do pagamento:', data);
+            // console.log('Status do pagamento:', data);
             return data;
         } catch (error) {
-            console.error('Erro ao verificar status:', error);
+            // console.error('Erro ao verificar status:', error);
             return null;
         }
     },
@@ -213,8 +213,8 @@ const AVENPAY_CONFIG = {
 
 // Função para exibir o PIX na tela
 function showPixPayment(paymentData, userData = null) {
-    console.log('=== showPixPayment chamada ===');
-    console.log('Payment Data recebido:', paymentData);
+    // console.log('=== showPixPayment chamada ===');
+    // console.log('Payment Data recebido:', paymentData);
     
     // Se não passou userData, tenta buscar do localStorage
     if (!userData) {
@@ -230,7 +230,7 @@ function showPixPayment(paymentData, userData = null) {
     // Cria container para o PIX
     const pixContainer = document.getElementById('pix-container');
     if (!pixContainer) {
-        console.error('Container pix-container não encontrado');
+        // console.error('Container pix-container não encontrado');
         return;
     }
     
@@ -244,10 +244,10 @@ function showPixPayment(paymentData, userData = null) {
         qrCodeData = paymentData.qrCode || paymentData.pixCode;
     }
     
-    console.log('Código PIX encontrado:', pixCode);
+    // console.log('Código PIX encontrado:', pixCode);
     
     if (!pixCode) {
-        console.error('Código PIX não encontrado na resposta:', paymentData);
+        // console.error('Código PIX não encontrado na resposta:', paymentData);
         pixContainer.innerHTML = `
             <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-4">
                 <div class="flex items-start">
@@ -414,7 +414,7 @@ function showPixPayment(paymentData, userData = null) {
     
     // Gera QR Code
     try {
-        console.log('Gerando QR Code...');
+        // console.log('Gerando QR Code...');
         new QRCode(document.getElementById('qrcode'), {
             text: pixCode,
             width: 256,
@@ -423,11 +423,11 @@ function showPixPayment(paymentData, userData = null) {
             colorLight: '#ffffff',
             correctLevel: QRCode.CorrectLevel.L  // LOW para suportar códigos PIX maiores
         });
-        console.log('QR Code gerado com sucesso');
+        // console.log('QR Code gerado com sucesso');
     } catch (error) {
-        console.error('Erro ao gerar QR Code:', error);
+        // console.error('Erro ao gerar QR Code:', error);
         // Fallback: mostra apenas o código para copiar se QR Code falhar
-        console.warn('QR Code muito grande, mostrando apenas código copia-e-cola');
+        // console.warn('QR Code muito grande, mostrando apenas código copia-e-cola');
     }
     
     // Void Payments usa webhook - não precisa de polling
@@ -451,7 +451,7 @@ function copyPixCode() {
             feedback.classList.add('hidden');
         }, 3000);
     } catch (error) {
-        console.error('Erro ao copiar:', error);
+        // console.error('Erro ao copiar:', error);
         alert('Erro ao copiar código. Por favor, copie manualmente.');
     }
 }
@@ -460,14 +460,14 @@ function copyPixCode() {
 let localStorageCheckInterval = null;
 
 function startLocalStorageCheck() {
-    console.log('=== Iniciando monitoramento de localStorage ===');
+    // console.log('=== Iniciando monitoramento de localStorage ===');
     
     // Verifica a cada 3 segundos
     localStorageCheckInterval = setInterval(() => {
         const status = localStorage.getItem('pixPaymentStatus');
         
         if (status === 'PAID' || status === 'COMPLETED') {
-            console.log('✅ Pagamento confirmado via localStorage!');
+            // console.log('✅ Pagamento confirmado via localStorage!');
             clearInterval(localStorageCheckInterval);
             const transactionId = localStorage.getItem('pixTransactionId');
             onPaymentSuccess({ transactionId: transactionId });
@@ -480,7 +480,7 @@ function onPaymentSuccess(paymentData) {
     const transactionId = paymentData.transactionId || `cac_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     const userData = AVENPAY_CONFIG.getUserData();
     
-    console.log(`✅ Purchase confirmado - Transaction ID: ${transactionId}`);
+    // console.log(`✅ Purchase confirmado - Transaction ID: ${transactionId}`);
     
     const pixContainer = document.getElementById('pix-container');
     const pixLoading = document.getElementById('pix-loading');
@@ -630,10 +630,10 @@ function onPaymentError(message) {
 // DESABILITADO: init-pix.js controla quando chamar gerarPix()
 /*
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('=== PIX: DOMContentLoaded disparado ===');
-    console.log('Iniciando verificação e geração automática de PIX...');
+    // console.log('=== PIX: DOMContentLoaded disparado ===');
+    // console.log('Iniciando verificação e geração automática de PIX...');
     
-    console.log('[Checkout] Página PIX carregada');
+    // console.log('[Checkout] Página PIX carregada');
     
     // Verifica se já existe um pagamento pendente
     const savedPaymentData = localStorage.getItem('pixPaymentData');
@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Exibe o PIX salvo
             showPixPayment(paymentData);
         } catch (error) {
-            console.error('Erro ao carregar pagamento salvo:', error);
+            // console.error('Erro ao carregar pagamento salvo:', error);
             // Se der erro, gera um novo
             gerarPix();
         }
@@ -655,7 +655,7 @@ document.addEventListener('DOMContentLoaded', function() {
         onPaymentSuccess({ transactionId: transactionId });
     } else {
         // Se não tem pagamento salvo, gera um novo automaticamente
-        console.log('Gerando PIX automaticamente...');
+        // console.log('Gerando PIX automaticamente...');
         gerarPix();
     }
 });
@@ -675,7 +675,7 @@ function testarPagamentoAprovado() {
 
 // Função principal para gerar PIX (chamada pelo botão ou automaticamente)
 async function gerarPix() {
-    console.log('=== Iniciando geração de PIX ===');
+    // console.log('=== Iniciando geração de PIX ===');
     
     // Mostra loading
     const loadingElement = document.getElementById('pix-loading');
@@ -686,12 +686,12 @@ async function gerarPix() {
     
     try {
         const paymentData = await AVENPAY_CONFIG.createPixPayment();
-        console.log('Pagamento PIX criado com sucesso:', paymentData);
+        // console.log('Pagamento PIX criado com sucesso:', paymentData);
         
-        console.log('✅ Informações de pagamento configuradas');
+        // console.log('✅ Informações de pagamento configuradas');
         
         // UTMIFY: Envia evento InitiateCheckout
-        console.log('[Utmify] Enviando evento InitiateCheckout...');
+        // console.log('[Utmify] Enviando evento InitiateCheckout...');
         
         setTimeout(() => {
             try {
@@ -716,7 +716,7 @@ async function gerarPix() {
                     'currency': 'BRL',
                     'transaction_id': paymentData.transactionId
                 });
-                console.log('[Utmify] DataLayer InitiateCheckout pushed');
+                // console.log('[Utmify] DataLayer InitiateCheckout pushed');
                 
                 // 3. Tenta chamar função global do Utmify (se existir)
                 if (typeof window.utmify !== 'undefined' && typeof window.utmify.track === 'function') {
@@ -725,15 +725,15 @@ async function gerarPix() {
                         currency: 'BRL',
                         orderId: paymentData.transactionId
                     });
-                    console.log('[Utmify] Utmify.track InitiateCheckout chamado');
+                    // console.log('[Utmify] Utmify.track InitiateCheckout chamado');
                 } else {
-                    console.warn('[Utmify] window.utmify não encontrado');
+                    // console.warn('[Utmify] window.utmify não encontrado');
                 }
                 
-                console.log('[Utmify] ✅ Todos os eventos InitiateCheckout enviados');
+                // console.log('[Utmify] ✅ Todos os eventos InitiateCheckout enviados');
                 
             } catch (error) {
-                console.error('[Utmify] ❌ Erro ao enviar eventos:', error);
+                // console.error('[Utmify] ❌ Erro ao enviar eventos:', error);
             }
         }, 2000);
         
@@ -741,7 +741,7 @@ async function gerarPix() {
         const userData = AVENPAY_CONFIG.getUserData();
         showPixPayment(paymentData, userData);
     } catch (error) {
-        console.error('Erro ao gerar PIX:', error);
+        // console.error('Erro ao gerar PIX:', error);
         
         // Esconde loading
         if (loadingElement) {

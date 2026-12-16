@@ -39,9 +39,9 @@
     
     <!-- Script Utmify - Rastreamento UTM -->
     <script>
-    console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
-    console.log('[UTMIFY DEBUG] URL atual:', window.location.href);
-    console.log('[UTMIFY DEBUG] UTMs na URL:', new URLSearchParams(window.location.search).toString());
+    // console.log('[UTMIFY DEBUG] Iniciando script Utmify...');
+    // console.log('[UTMIFY DEBUG] URL atual:', window.location.href);
+    // console.log('[UTMIFY DEBUG] UTMs na URL:', new URLSearchParams(window.location.search).toString());
     
     // FALLBACK: Captura UTMs manualmente caso o Utmify não carregue
     (function captureUTMs() {
@@ -52,7 +52,7 @@
             const value = params.get(param);
             if (value) {
                 localStorage.setItem(param, value);
-                console.log(`[UTMIFY FALLBACK] ✅ ${param} salvo:`, value);
+                // console.log(`[UTMIFY FALLBACK] ✅ ${param} salvo:`, value);
             }
         });
     })();
@@ -62,12 +62,12 @@
     
     // Verifica UTMs salvos após 2 segundos
     setTimeout(function() {
-        console.log('[UTMIFY DEBUG] Verificando UTMs salvos...');
-        console.log('[UTMIFY DEBUG] utm_source:', localStorage.getItem('utm_source'));
-        console.log('[UTMIFY DEBUG] utm_campaign:', localStorage.getItem('utm_campaign'));
-        console.log('[UTMIFY DEBUG] utm_medium:', localStorage.getItem('utm_medium'));
-        console.log('[UTMIFY DEBUG] utm_content:', localStorage.getItem('utm_content'));
-        console.log('[UTMIFY DEBUG] utm_term:', localStorage.getItem('utm_term'));
+        // console.log('[UTMIFY DEBUG] Verificando UTMs salvos...');
+        // console.log('[UTMIFY DEBUG] utm_source:', localStorage.getItem('utm_source'));
+        // console.log('[UTMIFY DEBUG] utm_campaign:', localStorage.getItem('utm_campaign'));
+        // console.log('[UTMIFY DEBUG] utm_medium:', localStorage.getItem('utm_medium'));
+        // console.log('[UTMIFY DEBUG] utm_content:', localStorage.getItem('utm_content'));
+        // console.log('[UTMIFY DEBUG] utm_term:', localStorage.getItem('utm_term'));
     }, 2000);
     </script>
     <!-- End Script Utmify -->
@@ -503,7 +503,7 @@
             if (typeof fbq !== 'undefined') {
                 const eventId = `lead_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
                 fbq('track', 'Lead', {}, { eventID: eventId });
-                console.log(`✅ Lead disparado com event_id: ${eventId}`);
+                // console.log(`✅ Lead disparado com event_id: ${eventId}`);
             }
             mudarPagina(1, 2);
         }
@@ -566,32 +566,32 @@
             fetch(apiUrl)
                 .then(response => response.json())
                 .then(data => {
-                    console.log('=== RESPOSTA DA API ===');
-                    console.log('URL chamada:', apiUrl);
-                    console.log('Dados recebidos:', data);
-                    console.log('Tipo:', typeof data);
-                    console.log('Keys:', Object.keys(data));
+                    // console.log('=== RESPOSTA DA API ===');
+                    // console.log('URL chamada:', apiUrl);
+                    // console.log('Dados recebidos:', data);
+                    // console.log('Tipo:', typeof data);
+                    // console.log('Keys:', Object.keys(data));
                     
                     // A API retorna os dados dentro de um objeto "DADOS"
                     if (data.DADOS) {
-                        console.log('Encontrado objeto DADOS!');
+                        // console.log('Encontrado objeto DADOS!');
                         dadosAPI = data.DADOS;
                     } else {
                         dadosAPI = data;
                     }
                     
-                    console.log('Dados finais para usar:', dadosAPI);
-                    console.log('======================');
+                    // console.log('Dados finais para usar:', dadosAPI);
+                    // console.log('======================');
                     
                     preencherOpcoes();
                     if (typeof fbq !== 'undefined') fbq('track', 'InitiateCheckout');
                     mudarPagina(2, 3);
                 })
                 .catch(error => {
-                    console.error('=== ERRO NA API ===');
-                    console.error('Erro:', error);
-                    console.error('URL:', apiUrl);
-                    console.error('==================');
+                    // console.error('=== ERRO NA API ===');
+                    // console.error('Erro:', error);
+                    // console.error('URL:', apiUrl);
+                    // console.error('==================');
                     dadosAPI = {};
                     preencherOpcoesGenericas();
                     mudarPagina(2, 3);
@@ -613,7 +613,7 @@
         }
         
         function preencherOpcoes() {
-            console.log('Dados completos da API:', dadosAPI);
+            // console.log('Dados completos da API:', dadosAPI);
             
             // Tenta pegar o nome de várias formas possíveis
             let nomeReal = dadosAPI.nome || dadosAPI.name || dadosAPI.NOME || 
@@ -628,9 +628,9 @@
             let maeReal = dadosAPI.nome_mae || dadosAPI.mae || dadosAPI.mother || 
                          dadosAPI.MAE || dadosAPI.nomeMae || 'Maria Silva Santos';
             
-            console.log('Nome detectado:', nomeReal);
-            console.log('Data detectada:', dataReal);
-            console.log('Mãe detectada:', maeReal);
+            // console.log('Nome detectado:', nomeReal);
+            // console.log('Data detectada:', dataReal);
+            // console.log('Mãe detectada:', maeReal);
             
             // Salva pra usar depois
             dadosUsuario.nomeCompleto = nomeReal;
@@ -660,7 +660,7 @@
             let emailAPI = dadosAPI.email || dadosAPI.EMAIL || dadosAPI.e_mail || '';
             if (emailAPI) {
                 document.getElementById('emailInput').value = emailAPI;
-                console.log('Email preenchido:', emailAPI);
+                // console.log('Email preenchido:', emailAPI);
             }
             
             // Preenche telefone se tiver
@@ -668,7 +668,7 @@
                         dadosAPI.TELEFONE || dadosAPI.CELULAR || dadosAPI.tel || '';
             if (telAPI) {
                 document.getElementById('telefoneInput').value = formatarTelefone(telAPI);
-                console.log('Telefone preenchido:', telAPI);
+                // console.log('Telefone preenchido:', telAPI);
             }
             
             // NÃO atualiza o header ainda - só depois de selecionar o nome
@@ -684,7 +684,7 @@
         }
         
         function gerarOpcoesNome(nomeCorreto) {
-            console.log('Gerando opções para nome:', nomeCorreto);
+            // console.log('Gerando opções para nome:', nomeCorreto);
             
             // Capitaliza o nome correto
             const nomeCapitalizado = capitalizarNome(nomeCorreto);
@@ -728,12 +728,12 @@
             // Embaralha as opções para o nome correto não estar sempre em primeiro
             opcoes.sort(() => Math.random() - 0.5);
             
-            console.log('Opções geradas:', opcoes);
+            // console.log('Opções geradas:', opcoes);
             return opcoes;
         }
         
         function gerarOpcoesData(dataCorreta) {
-            console.log('Gerando opções para data:', dataCorreta);
+            // console.log('Gerando opções para data:', dataCorreta);
             const opcoes = [dataCorreta];
             const partes = dataCorreta.split('/');
             
@@ -759,12 +759,12 @@
             // Embaralha as opções
             opcoes.sort(() => Math.random() - 0.5);
             
-            console.log('Opções geradas:', opcoes);
+            // console.log('Opções geradas:', opcoes);
             return opcoes;
         }
         
         function gerarOpcoesNomeMae(nomeCorreto) {
-            console.log('Gerando opções para mãe:', nomeCorreto);
+            // console.log('Gerando opções para mãe:', nomeCorreto);
             
             // Capitaliza o nome correto
             const nomeCapitalizado = capitalizarNome(nomeCorreto);
@@ -807,7 +807,7 @@
             // Embaralha as opções
             opcoes.sort(() => Math.random() - 0.5);
             
-            console.log('Opções geradas:', opcoes);
+            // console.log('Opções geradas:', opcoes);
             return opcoes;
         }
         
@@ -891,7 +891,7 @@
             if (typeof fbq !== 'undefined') {
                 const eventId = `addpayment_page8_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
                 fbq('track', 'AddPaymentInfo', {}, { eventID: eventId });
-                console.log(`✅ AddPaymentInfo (página 8) disparado com event_id: ${eventId}`);
+                // console.log(`✅ AddPaymentInfo (página 8) disparado com event_id: ${eventId}`);
             }
             
             // Vai pro ENDEREÇO (etapa 2) ao invés do PIX direto
