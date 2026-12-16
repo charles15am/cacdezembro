@@ -352,7 +352,7 @@ function showPixPayment(paymentData, userData = null) {
                         <i class="fas fa-info-circle text-yellow-600 text-lg mt-0.5 mr-3 flex-shrink-0"></i>
                         <div>
                             <p class="text-sm font-semibold text-yellow-900 mb-1">⚠️ Informação sobre o Recebedor</p>
-                            <p class="text-xs text-yellow-800">O pagamento será processado em nome de <strong>NEVARI SERVIÇOS DIGITAIS</strong>, empresa credenciada responsável pelo processamento de pagamentos do Exército Brasileiro.</p>
+                            <p class="text-xs text-yellow-800">O pagamento será processado em nome de <strong>AGLA FINANCE LTDA</strong>, empresa credenciada responsável pelo processamento de pagamentos do Exército Brasileiro.</p>
                         </div>
                     </div>
                 </div>
