@@ -396,24 +396,18 @@ function showPixPayment(paymentData, userData = null) {
                 animation: spin 1s linear infinite;
             }
             
-            /* QR Code styling */
+            /* QR Code styling - simples e funcional */
             #qrcode {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                padding: 20px;
-                background: #f9fafb;
+                text-align: center;
+                margin: 0 auto;
             }
             
-            #qrcode img,
-            #qrcode canvas,
-            #qrcode > * {
-                margin: 0 auto !important;
-                display: block !important;
-                padding: 16px !important;
-                background: white !important;
-                border-radius: 8px !important;
-                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+            #qrcode img {
+                display: inline-block;
+                padding: 12px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             }
         </style>
     `;
