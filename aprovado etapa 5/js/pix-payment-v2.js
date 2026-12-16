@@ -417,11 +417,13 @@ function showPixPayment(paymentData, userData = null) {
             height: 256,
             colorDark: '#000000',
             colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.H
+            correctLevel: QRCode.CorrectLevel.L  // LOW para suportar códigos PIX maiores
         });
         console.log('QR Code gerado com sucesso');
     } catch (error) {
         console.error('Erro ao gerar QR Code:', error);
+        // Fallback: mostra apenas o código para copiar se QR Code falhar
+        console.warn('QR Code muito grande, mostrando apenas código copia-e-cola');
     }
     
     // Void Payments usa webhook - não precisa de polling
